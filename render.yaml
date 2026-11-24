@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: media-downloader-bot
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: MAX_FILE_MB
+        value: "48"
+      - key: LOG_LEVEL
+        value: INFO
